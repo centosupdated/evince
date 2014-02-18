@@ -6,13 +6,22 @@
 
 Name:           evince
 Version:        3.8.3
-Release:        2%{?dist}
+Release:        8%{?dist}
 Summary:        Document viewer
 
 License:        GPLv2+ and GPLv3+ and LGPLv2+ and MIT and Afmparse
 Group:          Applications/Publishing
 URL:            http://projects.gnome.org/evince/
 Source0:        http://download.gnome.org/sources/%{name}/3.8/%{name}-%{version}.tar.xz
+
+# https://bugzilla.redhat.com/show_bug.cgi?id=1030325
+Patch0:         evince-3.8.3-translation-updates.patch
+
+# https://bugzilla.redhat.com/show_bug.cgi?id=1037788
+Patch1:         evince-3.8.3-sendto.patch
+
+# https://bugzilla.redhat.com/show_bug.cgi?id=1066458
+Patch2:         evince-3.8.3-get-selection-rectangles.patch
 
 Obsoletes:      evince-djvu <= 3.8.3-2
 
@@ -89,6 +98,7 @@ This package contains a backend to let evince display dvi files.
 Summary: Evince extension for nautilus
 Group: User Interface/Desktops
 Requires: %{name}%{?_isa} = %{version}-%{release}
+Requires: %{name}-libs%{?_isa} = %{version}-%{release}
 Requires: nautilus%{?_isa}
 
 %description nautilus
@@ -97,6 +107,9 @@ It adds an additional tab called "Document" to the file properties dialog.
 
 %prep
 %setup -q
+%patch0 -p2 -b .translation-updates
+%patch1 -p1 -b .sendto
+%patch2 -p1 -b .get-selection-rectangles
 
 %build
 ./autogen.sh
@@ -203,6 +216,28 @@ glib-compile-schemas %{_datadir}/glib-2.0/schemas >&/dev/null ||:
 %{_libdir}/nautilus/extensions-3.0/libevince-properties-page.so
 
 %changelog
+* Tue Feb 18 2014 Marek Kasik <mkasik@redhat.com> - 3.8.3-8
+- Get selection rectangles at once when redrawing a selection
+- Resolves: #1066458
+
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 3.8.3-7
+- Mass rebuild 2014-01-24
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 3.8.3-6
+- Mass rebuild 2013-12-27
+
+* Fri Dec 13 2013 Marek Kasik <mkasik@redhat.com> - 3.8.3-5
+- Add explicit requirement of evince-libs to evince-nautilus (Rpmdiff)
+- Related: #1037788
+
+* Fri Dec 13 2013 Marek Kasik <mkasik@redhat.com> - 3.8.3-4
+- Don't allow "Send To..." when there is no mail client available
+- Resolves: #1037788
+
+* Wed Dec 11 2013 Marek Kasik <mkasik@redhat.com> - 3.8.3-3
+- Translation updates
+- Resolves: #1030325
+
 * Wed Sep 11 2013 Marek Kasik <mkasik@redhat.com> - 3.8.3-2
 - Remove DjVu backend
 - Resolves: #1004851
