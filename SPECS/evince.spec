@@ -1,32 +1,25 @@
-%global poppler_version 0.20.0
-%global glib2_version 2.25.9
-%global dbus_version 0.70
-%global theme_version 2.17.1
+%global poppler_version 0.24.0
+%global glib2_version 2.36.0
+%global gtk3_version 3.14.0
 %global gxps_version 0.2.1
 
 Name:           evince
-Version:        3.8.3
-Release:        8%{?dist}
+Version:        3.14.2
+Release:        5%{?dist}
 Summary:        Document viewer
 
 License:        GPLv2+ and GPLv3+ and LGPLv2+ and MIT and Afmparse
 Group:          Applications/Publishing
 URL:            http://projects.gnome.org/evince/
-Source0:        http://download.gnome.org/sources/%{name}/3.8/%{name}-%{version}.tar.xz
-
-# https://bugzilla.redhat.com/show_bug.cgi?id=1030325
-Patch0:         evince-3.8.3-translation-updates.patch
-
-# https://bugzilla.redhat.com/show_bug.cgi?id=1037788
-Patch1:         evince-3.8.3-sendto.patch
-
-# https://bugzilla.redhat.com/show_bug.cgi?id=1066458
-Patch2:         evince-3.8.3-get-selection-rectangles.patch
+Source0:        http://download.gnome.org/sources/%{name}/3.14/%{name}-%{version}.tar.xz
+Patch0:         evince-3.14.2-translations.patch
+Patch1:         evince-3.14.2-smclient.patch
+Patch2:         evince-3.14.2-copy-permissions.patch
 
 Obsoletes:      evince-djvu <= 3.8.3-2
 
-BuildRequires:  gtk3-devel
 BuildRequires:  glib2-devel >= %{glib2_version}
+BuildRequires:  gtk3-devel >= %{gtk3_version}
 BuildRequires:  poppler-glib-devel >= %{poppler_version}
 BuildRequires:  libXt-devel
 BuildRequires:  libsecret-devel
@@ -36,13 +29,14 @@ BuildRequires:  libspectre-devel
 BuildRequires:  libxml2-devel
 BuildRequires:  gettext
 BuildRequires:  desktop-file-utils
-BuildRequires:  gnome-icon-theme >= %{theme_version}
 BuildRequires:  libtool
 BuildRequires:  gtk-doc
 BuildRequires:  yelp-tools
 BuildRequires:  intltool
 BuildRequires:  t1lib-devel
 BuildRequires:  gobject-introspection-devel
+BuildRequires:  adwaita-icon-theme-devel
+BuildRequires:  gnome-desktop3-devel
 # For autoconf.sh
 BuildRequires:  gnome-common >= 2.26
 
@@ -54,6 +48,8 @@ BuildRequires: kpathsea-devel
 BuildRequires:  libgxps-devel >= %{gxps_version}
 
 Requires: %{name}-libs%{?_isa} = %{version}-%{release}
+Requires: glib2%{?_isa} >= %{glib2_version}
+Requires: gtk3%{?_isa} >= %{gtk3_version}
 
 %description
 Evince is simple multi-page document viewer. It can display and print
@@ -102,25 +98,27 @@ Requires: %{name}-libs%{?_isa} = %{version}-%{release}
 Requires: nautilus%{?_isa}
 
 %description nautilus
-This package contains the evince extension for the nautilus file manger.
+This package contains the evince extension for the nautilus file manager.
 It adds an additional tab called "Document" to the file properties dialog.
 
 %prep
 %setup -q
-%patch0 -p2 -b .translation-updates
-%patch1 -p1 -b .sendto
-%patch2 -p1 -b .get-selection-rectangles
+%patch0 -p1 -b .translations
+%patch1 -p1 -b .smclient
+%patch2 -p1 -b .copy-permissions
 
 %build
-./autogen.sh
+autoreconf -vif
 %configure \
         --disable-static \
         --enable-introspection \
         --enable-comics=yes \
         --enable-dvi=yes \
         --disable-djvu \
+        --enable-libgnome-desktop \
         --enable-xps=yes \
-        --enable-t1lib=yes
+        --enable-t1lib=yes \
+        --disable-browser-plugin
 make %{?_smp_mflags} V=1 LIBTOOL=/usr/bin/libtool
 
 %install
@@ -165,6 +163,7 @@ glib-compile-schemas %{_datadir}/glib-2.0/schemas >&/dev/null ||:
 %files -f evince.lang
 %{_bindir}/*
 %{_datadir}/%{name}/
+%{_datadir}/appdata/evince.appdata.xml
 %{_datadir}/applications/%{name}.desktop
 %{_datadir}/applications/evince-previewer.desktop
 %{_datadir}/icons/hicolor/*/apps/evince.*
@@ -184,14 +183,24 @@ glib-compile-schemas %{_datadir}/glib-2.0/schemas >&/dev/null ||:
 %dir %{_libdir}/evince/4/backends
 %{_libdir}/evince/4/backends/libpdfdocument.so
 %{_libdir}/evince/4/backends/pdfdocument.evince-backend
+%{_datadir}/appdata/evince-pdfdocument.metainfo.xml
+
 %{_libdir}/evince/4/backends/libpsdocument.so
 %{_libdir}/evince/4/backends/psdocument.evince-backend
+%{_datadir}/appdata/evince-psdocument.metainfo.xml
+
 %{_libdir}/evince/4/backends/libtiffdocument.so
 %{_libdir}/evince/4/backends/tiffdocument.evince-backend
+%{_datadir}/appdata/evince-tiffdocument.metainfo.xml
+
 %{_libdir}/evince/4/backends/libcomicsdocument.so
 %{_libdir}/evince/4/backends/comicsdocument.evince-backend
+%{_datadir}/appdata/evince-comicsdocument.metainfo.xml
+
 %{_libdir}/evince/4/backends/libxpsdocument.so
 %{_libdir}/evince/4/backends/xpsdocument.evince-backend
+%{_datadir}/appdata/evince-xpsdocument.metainfo.xml
+
 %{_libdir}/girepository-1.0/EvinceDocument-3.0.typelib
 %{_libdir}/girepository-1.0/EvinceView-3.0.typelib
 
@@ -211,11 +220,37 @@ glib-compile-schemas %{_datadir}/glib-2.0/schemas >&/dev/null ||:
 %files dvi
 %{_libdir}/evince/4/backends/libdvidocument.so*
 %{_libdir}/evince/4/backends/dvidocument.evince-backend
+%{_datadir}/appdata/evince-dvidocument.metainfo.xml
 
 %files nautilus
 %{_libdir}/nautilus/extensions-3.0/libevince-properties-page.so
 
 %changelog
+* Wed Sep  2 2015 Marek Kasik <mkasik@redhat.com> - 3.14.2-5
+- Don't copy permissions from original file
+- Resolves: #1259390
+
+* Tue Aug 18 2015 Marek Kasik <mkasik@redhat.com> - 3.14.2-4
+- Backport SMClient back to enable session saving
+- Resolves: #1251572
+
+* Thu Apr 30 2015 Marek Kasik <mkasik@redhat.com> - 3.14.2-3
+- Translations update from translation team
+- Resolves: #1204902
+
+* Wed Mar 25 2015 Marek Kasik <mkasik@redhat.com> - 3.14.2-2
+- Remove unused patches
+- Disable browser plugin explicitly
+- Resolves: #1204902
+
+* Mon Mar 23 2015 Richard Hughes <rhughes@redhat.com>> - 3.14.2-1
+- Update to 3.14.2
+- Resolves: #1204902
+
+* Tue Aug 19 2014 Peter Robinson <pbrobinson@redhat.com> - 3.8.3-9
+- Fix build on ppc64le/aarch64
+- Resolves: #1125497
+
 * Tue Feb 18 2014 Marek Kasik <mkasik@redhat.com> - 3.8.3-8
 - Get selection rectangles at once when redrawing a selection
 - Resolves: #1066458
