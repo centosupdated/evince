@@ -5,7 +5,7 @@
 
 Name:           evince
 Version:        3.14.2
-Release:        5%{?dist}
+Release:        17%{?dist}
 Summary:        Document viewer
 
 License:        GPLv2+ and GPLv3+ and LGPLv2+ and MIT and Afmparse
@@ -15,6 +15,19 @@ Source0:        http://download.gnome.org/sources/%{name}/3.14/%{name}-%{version
 Patch0:         evince-3.14.2-translations.patch
 Patch1:         evince-3.14.2-smclient.patch
 Patch2:         evince-3.14.2-copy-permissions.patch
+Patch3:         evince-3.14.2-make-annotation-notes-selectable.patch
+Patch4:         evince-3.14.2-printing-dont-save-number-of-copies.patch
+Patch5:         evince-3.14.2-printing-check-for-failed-rendering-jobs.patch
+Patch6:         evince-3.14.2-previous-next-page-buttons-sensitivity.patch
+Patch7:         evince-3.14.2-disable-send-to-when-nautilus-sendto-notfound.patch
+Patch8:         evince-3.14.2-force-fixed-size-for-text-annotations.patch
+Patch9:         evince-3.14.2-handle-gtk-scroll-start-end-in-fit-to-page-mode.patch
+Patch10:        evince-3.14.2-prevent-view-from-jumping.patch
+Patch11:        evince-3.14.2-annotations-in-the-right-page.patch
+Patch12:        evince-3.14.2-set-correct-scale.patch
+Patch13:        evince-3.14.2-translations-complete.patch
+Patch14:        evince-3.14.2-scroll.patch
+Patch15:        evince-3.14.2-ko-translations.patch
 
 Obsoletes:      evince-djvu <= 3.8.3-2
 
@@ -106,6 +119,19 @@ It adds an additional tab called "Document" to the file properties dialog.
 %patch0 -p1 -b .translations
 %patch1 -p1 -b .smclient
 %patch2 -p1 -b .copy-permissions
+%patch3 -p1 -b .make-annotation-notes-selectable
+%patch4 -p1 -b .printing-dont-save-number-of-copies
+%patch5 -p1 -b .printing-check-for-failed-rendering-jobs
+%patch6 -p1 -b .previous-next-page-buttons-sensitivity
+%patch7 -p1 -b .disable-send-to-when-nautilus-sendto-notfound
+%patch8 -p1 -b .force-fixed-size-for-text-annotations
+%patch9 -p1 -b .handle-gtk-scroll-start-end-in-fit-to-page-mode
+%patch10 -p1 -b .prevent-view-from-jumping
+%patch11 -p1 -b .annotations-in-the-right-page
+%patch12 -p1 -b .correct-scale
+%patch13 -p1 -b .translations-complete
+%patch14 -p1 -b .scroll
+%patch15 -p1 -b .ko-translations
 
 %build
 autoreconf -vif
@@ -226,6 +252,58 @@ glib-compile-schemas %{_datadir}/glib-2.0/schemas >&/dev/null ||:
 %{_libdir}/nautilus/extensions-3.0/libevince-properties-page.so
 
 %changelog
+* Mon Jun 27 2016 Martin Hatina <mhatina@redhat.com> - 3.14.2-17
+- Korean translations complete
+- Resolves: #1273280
+
+* Tue May 10 2016 Marek Kasik <mkasik@redhat.com> - 3.14.2-16
+- Scroll small pages in non-continuous mode
+- Resolves: #1078333
+
+* Mon Apr  4 2016 Martin Hatina <mhatina@redhat.com> - 3.14.2-15
+- Complete translations
+- Resolves: #1273280
+
+* Tue Mar 22 2016 Marek Kasik <mkasik@redhat.com> - 3.14.2-14
+- Set correct scale when drawing PostScript document
+- Resolves: #1302820
+
+* Tue Mar 22 2016 Felipe Borges <feborges@redhat.com> - 3.14.2-13
+- Add annotations to the right page
+- Resolves: #1292195
+
+* Wed Mar 16 2016 Felipe Borges <feborges@redhat.com> - 3.14.2-12
+- Prevent evince from jumping to the end of document when pressing Tab
+- Resolves: #1292186
+
+* Mon Mar 07 2016 Felipe Borges <feborges@redhat.com> - 3.14.2-11
+- Handle GTK_SCROLL_START/GTK_SCROLL_END also in fit-to-page mode
+- Resolves: #1292193
+
+* Mon Mar 07 2016 Felipe Borges <feborges@redhat.com> - 3.14.2-10
+- Force a fixed size for text annotations
+- Resolves: #1292190
+
+* Wed Mar 02 2016 Felipe Borges <feborges@redhat.com> - 3.14.2-9
+- Do not show Send To option when nautilus-sendto is not installed
+- Resolves: #1292405
+
+* Wed Mar 02 2016 Felipe Borges <feborges@redhat.com> - 3.14.2-8
+- Make the previous/next page buttons sensitive on first/last page
+- Resolves: #1292408
+
+* Wed Feb 24 2016 Felipe Borges <feborges@redhat.com> - 3.14.2-7
+- Don't crash when rendering job fails
+- Resolves: #1292201
+
+* Wed Feb 24 2016 Felipe Borges <feborges@redhat.com> - 3.14.2-7
+- Don't save number of copies in the print settings
+- Resolves: #1292414
+
+* Tue Feb 23 2016 Felipe Borges <feborges@redhat.com> - 3.14.2-6
+- Make the text in annotation notes selectable
+- Resolves: #1292202
+
 * Wed Sep  2 2015 Marek Kasik <mkasik@redhat.com> - 3.14.2-5
 - Don't copy permissions from original file
 - Resolves: #1259390
