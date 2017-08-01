@@ -1,64 +1,55 @@
 %global poppler_version 0.24.0
 %global glib2_version 2.36.0
-%global gtk3_version 3.14.0
+%global gtk3_version 3.16.0
 %global gxps_version 0.2.1
 
 Name:           evince
-Version:        3.14.2
-Release:        17%{?dist}
+Version:        3.22.1
+Release:        5%{?dist}
 Summary:        Document viewer
 
 License:        GPLv2+ and GPLv3+ and LGPLv2+ and MIT and Afmparse
-Group:          Applications/Publishing
-URL:            http://projects.gnome.org/evince/
-Source0:        http://download.gnome.org/sources/%{name}/3.14/%{name}-%{version}.tar.xz
-Patch0:         evince-3.14.2-translations.patch
-Patch1:         evince-3.14.2-smclient.patch
-Patch2:         evince-3.14.2-copy-permissions.patch
-Patch3:         evince-3.14.2-make-annotation-notes-selectable.patch
-Patch4:         evince-3.14.2-printing-dont-save-number-of-copies.patch
-Patch5:         evince-3.14.2-printing-check-for-failed-rendering-jobs.patch
-Patch6:         evince-3.14.2-previous-next-page-buttons-sensitivity.patch
-Patch7:         evince-3.14.2-disable-send-to-when-nautilus-sendto-notfound.patch
-Patch8:         evince-3.14.2-force-fixed-size-for-text-annotations.patch
-Patch9:         evince-3.14.2-handle-gtk-scroll-start-end-in-fit-to-page-mode.patch
-Patch10:        evince-3.14.2-prevent-view-from-jumping.patch
-Patch11:        evince-3.14.2-annotations-in-the-right-page.patch
-Patch12:        evince-3.14.2-set-correct-scale.patch
-Patch13:        evince-3.14.2-translations-complete.patch
-Patch14:        evince-3.14.2-scroll.patch
-Patch15:        evince-3.14.2-ko-translations.patch
+URL:            https://wiki.gnome.org/Apps/Evince
+Source0:        https://download.gnome.org/sources/%{name}/3.22/%{name}-%{version}.tar.xz
 
-Obsoletes:      evince-djvu <= 3.8.3-2
+Patch0:         evince-3.21.4-NPNVToolKit.patch
+#https://bugzilla.gnome.org/show_bug.cgi?id=692552
+Patch1:         0001-gnome-692552-don-t-complain-about-inability-to-copy-.patch
+#https://bugzilla.gnome.org/show_bug.cgi?id=777082
+Patch2:         0001-Resolves-rhbz-1404656-crash-on-opening-second-evince.patch
+#https://bugzilla.gnome.org/show_bug.cgi?id=766749
+Patch3:         0001-Resolves-deb-762530-rhbz-1061177-add-man-pages.patch
+Patch4:         0001-Resolves-rhbz-1358249-page-up-down.patch
+Patch5:         0001-Revert-Bump-poppler-requirements-to-0.33.0.patch
 
-BuildRequires:  glib2-devel >= %{glib2_version}
-BuildRequires:  gtk3-devel >= %{gtk3_version}
-BuildRequires:  poppler-glib-devel >= %{poppler_version}
-BuildRequires:  libXt-devel
-BuildRequires:  libsecret-devel
+BuildRequires:  pkgconfig(adwaita-icon-theme)
+BuildRequires:  pkgconfig(gio-unix-2.0) >= %{glib2_version}
+BuildRequires:  pkgconfig(gnome-desktop-3.0)
+BuildRequires:  pkgconfig(gobject-introspection-1.0)
+BuildRequires:  pkgconfig(gtk+-x11-3.0) >= %{gtk3_version}
+BuildRequires:  pkgconfig(libsecret-1)
+BuildRequires:  pkgconfig(libspectre)
+BuildRequires:  pkgconfig(libxml-2.0)
+BuildRequires:  pkgconfig(poppler-glib) >= %{poppler_version}
 BuildRequires:  libtiff-devel
-BuildRequires:  libjpeg-devel
-BuildRequires:  libspectre-devel
-BuildRequires:  libxml2-devel
 BuildRequires:  gettext
-BuildRequires:  desktop-file-utils
 BuildRequires:  libtool
 BuildRequires:  gtk-doc
 BuildRequires:  yelp-tools
 BuildRequires:  intltool
-BuildRequires:  t1lib-devel
-BuildRequires:  gobject-introspection-devel
-BuildRequires:  adwaita-icon-theme-devel
-BuildRequires:  gnome-desktop3-devel
-# For autoconf.sh
-BuildRequires:  gnome-common >= 2.26
-
+BuildRequires:  /usr/bin/desktop-file-validate
+BuildRequires:  libappstream-glib
+BuildRequires:  gnome-common
 # for the nautilus properties page
-BuildRequires: nautilus-devel
+BuildRequires:  pkgconfig(libnautilus-extension)
 # for the dvi backend
-BuildRequires: kpathsea-devel
+BuildRequires:  kpathsea-devel
+%if 0%{?fedora}
+# for the djvu backend
+BuildRequires:  djvulibre-devel
+%endif
 # for the xps backend
-BuildRequires:  libgxps-devel >= %{gxps_version}
+BuildRequires:  pkgconfig(libgxps) >= %{gxps_version}
 
 Requires: %{name}-libs%{?_isa} = %{version}-%{release}
 Requires: glib2%{?_isa} >= %{glib2_version}
@@ -71,13 +62,15 @@ Portable Document Format (PDF), PostScript (PS) and Encapsulated PostScript
 for text, copying text to the clipboard, hypertext navigation,
 table-of-contents bookmarks and editing of forms.
 
- Support for other document formats such as DVI can be added by
+ Support for other document formats such as DVI and DJVU can be added by
 installing additional backends.
 
 
 %package libs
 Summary: Libraries for the evince document viewer
-Group: System Environment/Libraries
+%if 0%{?fedora}
+Recommends: %{name}-djvu%{?_isa} = %{version}-%{release}
+%endif
 
 %description libs
 This package contains shared libraries needed for evince
@@ -85,7 +78,6 @@ This package contains shared libraries needed for evince
 
 %package devel
 Summary: Support for developing backends for the evince document viewer
-Group: Development/Libraries
 Requires: %{name}-libs%{?_isa} = %{version}-%{release}
 
 %description devel
@@ -95,7 +87,6 @@ backend development.
 
 %package dvi
 Summary: Evince backend for dvi files
-Group: Applications/Publishing
 Requires: %{name}-libs%{?_isa} = %{version}-%{release}
 Requires: texlive-collection-fontsrecommended
 
@@ -103,61 +94,77 @@ Requires: texlive-collection-fontsrecommended
 This package contains a backend to let evince display dvi files.
 
 
+%if 0%{?fedora}
+%package djvu
+Summary: Evince backend for djvu files
+Requires: %{name}-libs%{?_isa} = %{version}-%{release}
+
+%description djvu
+This package contains a backend to let evince display djvu files.
+%endif
+
 %package nautilus
 Summary: Evince extension for nautilus
-Group: User Interface/Desktops
 Requires: %{name}%{?_isa} = %{version}-%{release}
-Requires: %{name}-libs%{?_isa} = %{version}-%{release}
 Requires: nautilus%{?_isa}
 
 %description nautilus
 This package contains the evince extension for the nautilus file manager.
 It adds an additional tab called "Document" to the file properties dialog.
 
+
+%package browser-plugin
+Summary: Evince web browser plugin
+Requires: %{name}%{?_isa} = %{version}-%{release}
+Requires: mozilla-filesystem
+
+%description browser-plugin
+This package contains the evince web browser plugin.
+
+
 %prep
 %setup -q
-%patch0 -p1 -b .translations
-%patch1 -p1 -b .smclient
-%patch2 -p1 -b .copy-permissions
-%patch3 -p1 -b .make-annotation-notes-selectable
-%patch4 -p1 -b .printing-dont-save-number-of-copies
-%patch5 -p1 -b .printing-check-for-failed-rendering-jobs
-%patch6 -p1 -b .previous-next-page-buttons-sensitivity
-%patch7 -p1 -b .disable-send-to-when-nautilus-sendto-notfound
-%patch8 -p1 -b .force-fixed-size-for-text-annotations
-%patch9 -p1 -b .handle-gtk-scroll-start-end-in-fit-to-page-mode
-%patch10 -p1 -b .prevent-view-from-jumping
-%patch11 -p1 -b .annotations-in-the-right-page
-%patch12 -p1 -b .correct-scale
-%patch13 -p1 -b .translations-complete
-%patch14 -p1 -b .scroll
-%patch15 -p1 -b .ko-translations
+%patch0 -p1 -b .NPNVToolKit
+%patch1 -p1 -b .gnome-692552
+%patch2 -p1 -b .rhbz-1404656
+%patch3 -p1 -b .deb-762530-rhbz
+%patch4 -p1 -b .rhbz-1358249-page-up-down
+%patch5 -p1 -b .poppler-requirements
+
 
 %build
-autoreconf -vif
+autoreconf -f -i
 %configure \
         --disable-static \
         --enable-introspection \
         --enable-comics=yes \
         --enable-dvi=yes \
-        --disable-djvu \
         --enable-libgnome-desktop \
+%if 0%{?fedora}
+        --enable-djvu=yes \
+%endif
         --enable-xps=yes \
-        --enable-t1lib=yes \
-        --disable-browser-plugin
+        --enable-t1lib=no
 make %{?_smp_mflags} V=1 LIBTOOL=/usr/bin/libtool
 
 %install
-make install DESTDIR=$RPM_BUILD_ROOT
+%make_install
 
-desktop-file-install --delete-original \
-  --dir=$RPM_BUILD_ROOT%{_datadir}/applications \
-  $RPM_BUILD_ROOT%{_datadir}/applications/evince.desktop
+# Update the screenshot shown in the software center
+#
+# NOTE: It would be *awesome* if this file was pushed upstream.
+#
+# See http://people.freedesktop.org/~hughsient/appdata/#screenshots for more details.
+#
+appstream-util replace-screenshots $RPM_BUILD_ROOT%{_datadir}/appdata/evince.appdata.xml \
+  https://raw.githubusercontent.com/hughsie/fedora-appstream/master/screenshots-extra/evince/a.png 
 
 %find_lang evince --with-gnome
 
 mkdir -p $RPM_BUILD_ROOT%{_datadir}/applications
 # Get rid of static libs and .la files.
+rm -f $RPM_BUILD_ROOT%{_libdir}/mozilla/plugins/*.la
+rm -f $RPM_BUILD_ROOT%{_libdir}/mozilla/plugins/*.a
 rm -f $RPM_BUILD_ROOT%{_libdir}/nautilus/extensions-3.0/*.la
 rm -f $RPM_BUILD_ROOT%{_libdir}/nautilus/extensions-3.0/*.a
 rm -f $RPM_BUILD_ROOT%{_libdir}/evince/4/backends/*.la
@@ -165,6 +172,8 @@ rm -f $RPM_BUILD_ROOT%{_libdir}/evince/4/backends/*.a
 rm -f $RPM_BUILD_ROOT%{_libdir}/*.la
 rm -f $RPM_BUILD_ROOT%{_libdir}/*.a
 
+%check
+desktop-file-validate $RPM_BUILD_ROOT%{_datadir}/applications/evince.desktop
 
 %post
 update-desktop-database &> /dev/null ||:
@@ -193,15 +202,18 @@ glib-compile-schemas %{_datadir}/glib-2.0/schemas >&/dev/null ||:
 %{_datadir}/applications/%{name}.desktop
 %{_datadir}/applications/evince-previewer.desktop
 %{_datadir}/icons/hicolor/*/apps/evince.*
-%{_mandir}/man1/evince.1.gz
+%{_datadir}/icons/hicolor/*/apps/evince-symbolic.svg
+%{_mandir}/man1/*.1*
 %{_libexecdir}/evinced
 %{_datadir}/dbus-1/services/org.gnome.evince.Daemon.service
 %{_datadir}/glib-2.0/schemas/org.gnome.Evince.gschema.xml
 %{_datadir}/GConf/gsettings/evince.convert
 %{_datadir}/thumbnailers/evince.thumbnailer
+%{_userunitdir}/evince.service
 
 %files libs
-%doc README COPYING NEWS AUTHORS
+%doc README NEWS AUTHORS
+%license COPYING
 %{_libdir}/libevview3.so.*
 %{_libdir}/libevdocument3.so.*
 %dir %{_libdir}/evince
@@ -248,115 +260,271 @@ glib-compile-schemas %{_datadir}/glib-2.0/schemas >&/dev/null ||:
 %{_libdir}/evince/4/backends/dvidocument.evince-backend
 %{_datadir}/appdata/evince-dvidocument.metainfo.xml
 
+%if 0%{?fedora}
+%files djvu
+%{_libdir}/evince/4/backends/libdjvudocument.so
+%{_libdir}/evince/4/backends/djvudocument.evince-backend
+%{_datadir}/appdata/evince-djvudocument.metainfo.xml
+%endif
+
 %files nautilus
 %{_libdir}/nautilus/extensions-3.0/libevince-properties-page.so
 
+%files browser-plugin
+%{_libdir}/mozilla/plugins/libevbrowserplugin.so
+
 %changelog
-* Mon Jun 27 2016 Martin Hatina <mhatina@redhat.com> - 3.14.2-17
-- Korean translations complete
-- Resolves: #1273280
+* Mon Jan 16 2017 Caolán McNamara <caolanm@redhat.com> - 3.22.1-5
+- Resolves: rhbz#1358249 restore ctrl page up/down shortcuts
 
-* Tue May 10 2016 Marek Kasik <mkasik@redhat.com> - 3.14.2-16
-- Scroll small pages in non-continuous mode
-- Resolves: #1078333
+* Tue Jan 10 2017 Caolán McNamara <caolanm@redhat.com> - 3.22.1-4
+- Resolves: rhbz#1061177 add man pages for evince-previewer and evince-thumbnailer
 
-* Mon Apr  4 2016 Martin Hatina <mhatina@redhat.com> - 3.14.2-15
-- Complete translations
-- Resolves: #1273280
+* Tue Jan 10 2017 Caolán McNamara <caolanm@redhat.com> - 3.22.1-3
+- Resolves: rhbz#1404656 crash on opening second evince window
 
-* Tue Mar 22 2016 Marek Kasik <mkasik@redhat.com> - 3.14.2-14
-- Set correct scale when drawing PostScript document
-- Resolves: #1302820
+* Fri Dec 09 2016 Caolán McNamara <caolanm@redhat.com> - 3.22.1-2
+- Resolves: rhbz#1022649 don't complain about inability to copy metadata
 
-* Tue Mar 22 2016 Felipe Borges <feborges@redhat.com> - 3.14.2-13
-- Add annotations to the right page
-- Resolves: #1292195
+* Wed Oct 12 2016 Kalev Lember <klember@redhat.com> - 3.22.1-1
+- Update to 3.22.1
 
-* Wed Mar 16 2016 Felipe Borges <feborges@redhat.com> - 3.14.2-12
-- Prevent evince from jumping to the end of document when pressing Tab
-- Resolves: #1292186
+* Wed Sep 21 2016 Kalev Lember <klember@redhat.com> - 3.22.0-1
+- Update to 3.22.0
+- Don't set group tags
+- Use make_install macro
 
-* Mon Mar 07 2016 Felipe Borges <feborges@redhat.com> - 3.14.2-11
-- Handle GTK_SCROLL_START/GTK_SCROLL_END also in fit-to-page mode
-- Resolves: #1292193
+* Wed Sep 14 2016 Marek Kasik <mkasik@redhat.com> - 3.21.92-1
+- Update to 3.21.92
 
-* Mon Mar 07 2016 Felipe Borges <feborges@redhat.com> - 3.14.2-10
-- Force a fixed size for text annotations
-- Resolves: #1292190
+* Mon Aug 15 2016 Marek Kasik <mkasik@redhat.com> - 3.21.4-2
+- Check version of NPNVToolkit provided by browser
+- Resolves: #1198229
 
-* Wed Mar 02 2016 Felipe Borges <feborges@redhat.com> - 3.14.2-9
-- Do not show Send To option when nautilus-sendto is not installed
-- Resolves: #1292405
+* Wed Jul 20 2016 Richard Hughes <rhughes@redhat.com> - 3.21.4-1
+- Update to 3.21.4
 
-* Wed Mar 02 2016 Felipe Borges <feborges@redhat.com> - 3.14.2-8
-- Make the previous/next page buttons sensitive on first/last page
-- Resolves: #1292408
+* Tue Jun 21 2016 Marek Kasik <mkasik@redhat.com> - 3.21.3-1
+- Update to 3.21.3
 
-* Wed Feb 24 2016 Felipe Borges <feborges@redhat.com> - 3.14.2-7
-- Don't crash when rendering job fails
-- Resolves: #1292201
+* Mon Jun 20 2016 Michael Catanzaro <mcatanzaro@gnome.org> - 3.20.0-2
+- Remove downstream patch that's no longer needed
 
-* Wed Feb 24 2016 Felipe Borges <feborges@redhat.com> - 3.14.2-7
-- Don't save number of copies in the print settings
-- Resolves: #1292414
+* Tue Mar 22 2016 Kalev Lember <klember@redhat.com> - 3.20.0-1
+- Update to 3.20.0
 
-* Tue Feb 23 2016 Felipe Borges <feborges@redhat.com> - 3.14.2-6
-- Make the text in annotation notes selectable
-- Resolves: #1292202
+* Wed Mar 16 2016 Kalev Lember <klember@redhat.com> - 3.19.92-1
+- Update to 3.19.92
 
-* Wed Sep  2 2015 Marek Kasik <mkasik@redhat.com> - 3.14.2-5
-- Don't copy permissions from original file
-- Resolves: #1259390
+* Tue Mar  8 2016 Marek Kasik <mkasik@redhat.com> - 3.18.2-5
+- Recognize multipage DjVu MIME type
+- Resolves: #1308628
 
-* Tue Aug 18 2015 Marek Kasik <mkasik@redhat.com> - 3.14.2-4
-- Backport SMClient back to enable session saving
-- Resolves: #1251572
+* Wed Feb 03 2016 Fedora Release Engineering <releng@fedoraproject.org> - 3.18.2-4
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_24_Mass_Rebuild
 
-* Thu Apr 30 2015 Marek Kasik <mkasik@redhat.com> - 3.14.2-3
-- Translations update from translation team
-- Resolves: #1204902
+* Tue Dec 15 2015 Marek Kasik <mkasik@redhat.com> - 3.18.2-3
+- Fix selection of text on Wayland
 
-* Wed Mar 25 2015 Marek Kasik <mkasik@redhat.com> - 3.14.2-2
-- Remove unused patches
-- Disable browser plugin explicitly
-- Resolves: #1204902
+* Thu Nov 19 2015 Michael Catanzaro <mcatanzaro@gnome.org> - 3.18.2-2
+- Fix installation of symbolic app icon
 
-* Mon Mar 23 2015 Richard Hughes <rhughes@redhat.com>> - 3.14.2-1
-- Update to 3.14.2
-- Resolves: #1204902
+* Wed Nov 11 2015 Kalev Lember <klember@redhat.com> - 3.18.2-1
+- Update to 3.18.2
 
-* Tue Aug 19 2014 Peter Robinson <pbrobinson@redhat.com> - 3.8.3-9
-- Fix build on ppc64le/aarch64
-- Resolves: #1125497
+* Fri Oct 23 2015 Kalev Lember <klember@redhat.com> - 3.18.1-1
+- Update to 3.18.1
 
-* Tue Feb 18 2014 Marek Kasik <mkasik@redhat.com> - 3.8.3-8
-- Get selection rectangles at once when redrawing a selection
-- Resolves: #1066458
+* Fri Oct  9 2015 Marek Kasik <mkasik@redhat.com> - 3.18.0-2
+- Recommend evince-djvu in evince-libs not in evince
 
-* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 3.8.3-7
-- Mass rebuild 2014-01-24
+* Mon Sep 21 2015 Kalev Lember <klember@redhat.com> - 3.18.0-1
+- Update to 3.18.0
 
-* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 3.8.3-6
-- Mass rebuild 2013-12-27
+* Wed Sep 16 2015 Kalev Lember <klember@redhat.com> - 3.17.92-1
+- Update to 3.17.92
+- Use desktop-file-validate instead of desktop-file-install
 
-* Fri Dec 13 2013 Marek Kasik <mkasik@redhat.com> - 3.8.3-5
-- Add explicit requirement of evince-libs to evince-nautilus (Rpmdiff)
-- Related: #1037788
+* Wed Sep 02 2015 Michael Catanzaro <mcatanzaro@gnome.org> - 3.17.4-3
+- Don't recommend nautilus subpackage; it depends on nautilus.
 
-* Fri Dec 13 2013 Marek Kasik <mkasik@redhat.com> - 3.8.3-4
-- Don't allow "Send To..." when there is no mail client available
-- Resolves: #1037788
+* Wed Sep 02 2015 Michael Catanzaro <mcatanzaro@gnome.org> - 3.17.4-2
+- The main package now recommends the djvu and nautilus subpackages.
 
-* Wed Dec 11 2013 Marek Kasik <mkasik@redhat.com> - 3.8.3-3
-- Translation updates
-- Resolves: #1030325
+* Tue Jul 21 2015 David King <amigadave@amigadave.com> - 3.17.4-1
+- Update to 3.17.4
+- Update URL
+- Use pkgconfig for BuildRequires
+- Use license for COPYING
+- Update man page glob in files section
 
-* Wed Sep 11 2013 Marek Kasik <mkasik@redhat.com> - 3.8.3-2
-- Remove DjVu backend
-- Resolves: #1004851
+* Wed Jun 24 2015 Martin Hatina <mhatina@redhat.com> - 3.17.3-1
+- Update to 3.17.3
 
-* Mon Jul  8 2013 Matthias Clasen <mclasen@redhat.com> - 3.8.3-1
-- Update to 3.8.3
+* Mon Jun 22 2015 Martin Hatina <mhatina@redhat.com> - 3.17.2-3
+- Avoid crash after reloading document
+- Related: #1203277
+
+* Wed Jun 17 2015 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 3.17.2-2
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_23_Mass_Rebuild
+
+* Thu May 28 2015 Marek Kasik <mkasik@redhat.com> - 3.17.2-1
+- Update to 3.17.2
+
+* Thu Apr 30 2015 Marek Kasik <mkasik@redhat.com> - 3.17.1-1
+- Update to 3.17.1
+
+* Mon Mar 30 2015 Richard Hughes <rhughes@redhat.com> - 3.16.0-2
+- Use better AppData screenshots
+
+* Mon Mar 23 2015 Kalev Lember <kalevlember@gmail.com> - 3.16.0-1
+- Update to 3.16.0
+
+* Tue Mar 17 2015 Marek Kasik <mkasik@redhat.com> - 3.15.92-1
+- Update to 3.15.92
+
+* Mon Mar 16 2015 Marek Kasik <mkasik@redhat.com> - 3.15.90-3
+- Fix crashes caused by corrupted documents
+- Related: #1201996
+
+* Sat Feb 21 2015 Till Maas <opensource@till.name> - 3.15.90-2
+- Rebuilt for Fedora 23 Change
+  https://fedoraproject.org/wiki/Changes/Harden_all_packages_with_position-independent_code
+
+* Thu Feb 19 2015 Marek Kasik <mkasik@redhat.com> - 3.15.90-1
+- Update to 3.15.90
+
+* Wed Jan 21 2015 Marek Kasik <mkasik@redhat.com> - 3.15.4-2
+- Revert fix of centering of documents when printing with a manual scale.
+- This caused problems with printing of landscape documents.
+- Resolves: #1173832
+
+* Tue Jan 20 2015 Marek Kasik <mkasik@redhat.com> - 3.15.4-1
+- Update to 3.15.4
+
+* Mon Dec 08 2014 Adam Jackson <ajax@redhat.com> 3.14.1-8
+- Don't link against t1lib, freetype is sufficient (#852489)
+
+* Wed Nov 19 2014 Marek Kasik <mkasik@redhat.com> - 3.14.1-7
+- Fix configuration with ligbnome-desktop
+- Related: #1147270
+
+* Wed Nov 19 2014 Marek Kasik <mkasik@redhat.com> - 3.14.1-6
+- Scroll to page on which is the search result selected by user
+- when not in continuous mode.
+- Resolves: #1162254
+
+* Tue Nov 18 2014 Marek Kasik <mkasik@redhat.com> - 3.14.1-5
+- Use libgnome-desktop to generate and cache thumbnails
+- Resolves: #1147270
+
+* Wed Nov 12 2014 Richard Hughes <richard@hughsie.com> - 3.14.1-4
+- Fix non-Fedora build
+
+* Wed Nov  5 2014 Marek Kasik <mkasik@redhat.com> - 3.14.1-3
+- Fix runtime critical warning when starting in fullscreen mode
+
+* Wed Nov  5 2014 Marek Kasik <mkasik@redhat.com> - 3.14.1-2
+- Disable toggle-find action for documents not supporting find
+- Resolves: #1160376
+
+* Tue Oct 14 2014 Kalev Lember <kalevlember@gmail.com> - 3.14.1-1
+- Update to 3.14.1
+
+* Tue Sep 23 2014 Kalev Lember <kalevlember@gmail.com> - 3.14.0-1
+- Update to 3.14.0
+
+* Tue Sep 16 2014 Kalev Lember <kalevlember@gmail.com> - 3.13.92-1
+- Update to 3.13.92
+- Set minimum required glib2 and gtk3 versions
+
+* Wed Sep 03 2014 Kalev Lember <kalevlember@gmail.com> - 3.13.91-1
+- Update to 3.13.91
+
+* Fri Aug 22 2014 Kalev Lember <kalevlember@gmail.com> - 3.13.90-2
+- Split out evince-browser-plugin subpackage
+
+* Sat Aug 16 2014 Kalev Lember <kalevlember@gmail.com> - 3.13.90-1
+- Update to 3.13.90
+- Include new web browser plugin
+
+* Sat Aug 16 2014 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 3.13.3.1-4
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_21_22_Mass_Rebuild
+
+* Tue Jul 22 2014 Kalev Lember <kalevlember@gmail.com> - 3.13.3.1-3
+- Rebuilt for gobject-introspection 1.41.4
+
+* Wed Jul 09 2014 Kalev Lember <kalevlember@gmail.com> - 3.13.3.1-2
+- Install application appdata in the main package, not -libs
+
+* Thu Jun 26 2014 Richard Hughes <rhughes@redhat.com> - 3.13.3.1-1
+- Update to 3.13.3.1
+
+* Wed Jun 25 2014 Richard Hughes <rhughes@redhat.com> - 3.13.3-1
+- Update to 3.13.3
+
+* Sat Jun 07 2014 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 3.12.1-3
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_21_Mass_Rebuild
+
+* Wed May 07 2014 Kalev Lember <kalevlember@gmail.com> - 3.12.1-2
+- Drop gnome-icon-theme-symbolic dependency
+
+* Tue Apr 15 2014 Marek Kasik <mkasik@redhat.com> - 3.12.1-1
+- Update to 3.12.1
+
+* Mon Apr 14 2014 Marek Kasik <mkasik@redhat.com> - 3.12.0-2
+- Don't crash when trying to save a copy
+- Resolves: #1086944
+
+* Tue Mar 25 2014 Kalev Lember <kalevlember@gmail.com> - 3.12.0-1
+- Update to 3.12.0
+
+* Tue Mar 18 2014 Marek Kasik <mkasik@redhat.com> - 3.11.92-1
+- Update to 3.11.92
+
+* Sun Feb 23 2014 Richard Hughes <rhughes@redhat.com> - 3.11.90-1
+- Update to 3.11.90
+
+* Thu Dec 19 2013 Marek Kasik <mkasik@redhat.com> - 3.11.3-1
+- Update to 3.11.3
+
+* Mon Nov 18 2013 Marek Kasik <mkasik@redhat.com> - 3.11.1-3
+- Fix source URL
+
+* Thu Nov 14 2013 Marek Kasik <mkasik@redhat.com> - 3.11.1-2
+- Fix a typo in description of nautilus subpackage
+- Resolves: #1028161
+
+* Wed Oct 30 2013 Marek Kasik <mkasik@redhat.com> - 3.11.1-1
+- Update to 3.11.1
+
+* Wed Sep 25 2013 Kalev Lember <kalevlember@gmail.com> - 3.10.0-1
+- Update to 3.10.0
+
+* Thu Aug 22 2013 Kalev Lember <kalevlember@gmail.com> - 3.9.90-1
+- Update to 3.9.90
+
+* Mon Aug 19 2013 Marek Kasik <mkasik@redhat.com> - 3.9.4-3
+- Add requirement of gnome-icon-theme-symbolic
+- Resolves: #980751
+
+* Sat Aug 03 2013 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 3.9.4-2
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_20_Mass_Rebuild
+
+* Tue Jul 16 2013 Richard Hughes <rhughes@redhat.com> - 3.9.4-1
+- Update to 3.9.4
+
+* Wed Jun 19 2013 Marek Kasik <mkasik@redhat.com> - 3.9.3-3
+- Require gnome-icon-theme-devel instead of gnome-icon-theme
+
+* Wed Jun 19 2013 Marek Kasik <mkasik@redhat.com> - 3.9.3-2
+- Fix changelog dates
+
+* Wed Jun 19 2013 Marek Kasik <mkasik@redhat.com> - 3.9.3-1
+- Update to 3.9.3
+
+* Sun Jun 02 2013 Kalev Lember <kalevlember@gmail.com> - 3.9.2-1
+- Update to 3.9.2
 
 * Wed May 15 2013 Marek Kasik <mkasik@redhat.com> - 3.8.2-1
 - Update to 3.8.2
@@ -1120,25 +1288,25 @@ glib-compile-schemas %{_datadir}/glib-2.0/schemas >&/dev/null ||:
 * Sat Mar 12 2005 Marco Pesenti Gritti <mpg@redhat.com> - 0.1.8-1
 - Update to 0.1.8
 
-* Sat Mar  8 2005 Marco Pesenti Gritti <mpg@redhat.com> - 0.1.7-1
+* Tue Mar  8 2005 Marco Pesenti Gritti <mpg@redhat.com> - 0.1.7-1
 - Update to 0.1.7
 - Install the new schemas
 
-* Sat Mar  8 2005 Marco Pesenti Gritti <mpg@redhat.com> - 0.1.6-1
+* Tue Mar  8 2005 Marco Pesenti Gritti <mpg@redhat.com> - 0.1.6-1
 - Update to 0.1.6
 - Add poppler dependency
 
-* Sat Mar  3 2005 Marco Pesenti Gritti <mpg@redhat.com> - 0.1.5-2
+* Thu Mar  3 2005 Marco Pesenti Gritti <mpg@redhat.com> - 0.1.5-2
 - Rebuild
 
 * Sat Feb 26 2005 Marco Pesenti Gritti <mpg@redhat.com> - 0.1.5-1
 - Update to 0.1.5
 
-* Tue Feb  9 2005 Marco Pesenti Gritti <mpg@redhat.com> - 0.1.4-1
+* Wed Feb  9 2005 Marco Pesenti Gritti <mpg@redhat.com> - 0.1.4-1
 - Update to 0.1.4
 - Install schemas and update desktop database
 
-* Tue Feb  4 2005 Marco Pesenti Gritti <mpg@redhat.com> - 0.1.3-1
+* Fri Feb  4 2005 Marco Pesenti Gritti <mpg@redhat.com> - 0.1.3-1
 - Update to 0.1.3
 
 * Tue Feb  1 2005 Marco Pesenti Gritti <mpg@redhat.com> - 0.1.2-1
