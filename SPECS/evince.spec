@@ -5,7 +5,7 @@
 
 Name:           evince
 Version:        3.28.4
-Release:        1%{?dist}
+Release:        3%{?dist}
 Summary:        Document viewer
 
 License:        GPLv2+ and GPLv3+ and LGPLv2+ and MIT and Afmparse
@@ -19,6 +19,8 @@ Patch6:         0001-Revert-Bump-poppler-requirements-to-0.33.0.patch
 
 # https://bugzilla.redhat.com/show_bug.cgi?id=1602486
 Patch7:         evince-3.28.2-covscan.patch
+# https://bugzilla.redhat.com/show_bug.cgi?id=1716295
+Patch8:         evince-3.28.2-TIFFReadRGBAImageOriented.patch
 
 BuildRequires:  pkgconfig(adwaita-icon-theme)
 BuildRequires:  pkgconfig(gio-unix-2.0) >= %{glib2_version}
@@ -102,6 +104,7 @@ This package contains a backend to let evince display djvu files.
 %package nautilus
 Summary: Evince extension for nautilus
 Requires: %{name}%{?_isa} = %{version}-%{release}
+Requires: %{name}-libs%{?_isa} = %{version}-%{release}
 Requires: nautilus%{?_isa}
 
 %description nautilus
@@ -112,6 +115,7 @@ It adds an additional tab called "Document" to the file properties dialog.
 %package browser-plugin
 Summary: Evince web browser plugin
 Requires: %{name}%{?_isa} = %{version}-%{release}
+Requires: %{name}-libs%{?_isa} = %{version}-%{release}
 Requires: mozilla-filesystem
 
 %description browser-plugin
@@ -246,6 +250,15 @@ desktop-file-validate $RPM_BUILD_ROOT%{_datadir}/applications/evince.desktop
 %{_libdir}/mozilla/plugins/libevbrowserplugin.so
 
 %changelog
+* Mon Jun 17 2019 Marek Kasik <mkasik@redhat.com> - 3.28.4-3
+- Add requirement on evince-libs for nautilus and browser-plugin
+- subpackages (RPMDiff)
+- Related: #1717353
+
+* Tue Jun 11 2019 Marek Kasik <mkasik@redhat.com> - 3.28.4-2
+- Handle failure from TIFFReadRGBAImageOriented()
+- Resolves: #1717353
+
 * Mon Oct  1 2018 Marek Kasik <mkasik@redhat.com> - 3.28.4-1
 - Update to 3.28.4
 
