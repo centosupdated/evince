@@ -5,7 +5,7 @@
 
 Name:           evince
 Version:        3.28.2
-Release:        8%{?dist}
+Release:        9%{?dist}
 Summary:        Document viewer
 
 License:        GPLv2+ and GPLv3+ and LGPLv2+ and MIT and Afmparse
@@ -26,6 +26,8 @@ Patch9:         evince-3.28.2-signed-size.patch
 Patch10:        evince-3.28.2-application-id.patch
 # https://bugzilla.redhat.com/show_bug.cgi?id=1541358
 Patch11:        evince-3.28.2-print-scaling.patch
+# https://bugzilla.redhat.com/show_bug.cgi?id=1716295
+Patch12:        evince-3.28.2-TIFFReadRGBAImageOriented.patch
 
 BuildRequires:  pkgconfig(adwaita-icon-theme)
 BuildRequires:  pkgconfig(gio-unix-2.0) >= %{glib2_version}
@@ -276,6 +278,10 @@ glib-compile-schemas %{_datadir}/glib-2.0/schemas >&/dev/null ||:
 %{_libdir}/mozilla/plugins/libevbrowserplugin.so
 
 %changelog
+* Tue Aug 13 2019 Marek Kasik <mkasik@redhat.com> - 3.28.2-9
+- Handle failure from TIFFReadRGBAImageOriented
+- Resolves: #1717352
+
 * Thu May 9 2019 Marek Kasik <mkasik@redhat.com> - 3.28.2-8
 - Do not free EvDocumentInfo in ev_window_save_print_settings(),
 - it is freed in EvDocument's destructor
