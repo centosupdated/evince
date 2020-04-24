@@ -5,7 +5,7 @@
 
 Name:           evince
 Version:        3.28.4
-Release:        4%{?dist}
+Release:        5%{?dist}
 Summary:        Document viewer
 
 License:        GPLv2+ and GPLv3+ and LGPLv2+ and MIT and Afmparse
@@ -21,6 +21,9 @@ Patch6:         0001-Revert-Bump-poppler-requirements-to-0.33.0.patch
 Patch7:         evince-3.28.2-covscan.patch
 # https://bugzilla.redhat.com/show_bug.cgi?id=1716295
 Patch8:         evince-3.28.2-TIFFReadRGBAImageOriented.patch
+
+# https://bugzilla.redhat.com/show_bug.cgi?id=1719328
+Patch9:         evince-3.28.4-annotations-a11y-names.patch
 
 BuildRequires:  pkgconfig(adwaita-icon-theme)
 BuildRequires:  pkgconfig(gio-unix-2.0) >= %{glib2_version}
@@ -250,6 +253,11 @@ desktop-file-validate $RPM_BUILD_ROOT%{_datadir}/applications/evince.desktop
 %{_libdir}/mozilla/plugins/libevbrowserplugin.so
 
 %changelog
+* Mon Apr 20 2020 Marek Kasik <mkasik@redhat.com> - 3.28.4-5
+- Set a11y names for annotation buttons
+- Backport their translations
+- Resolves: #1719328
+
 * Mon Nov  4 2019 Marek Kasik <mkasik@redhat.com> - 3.28.4-4
 - Remove metainfo for plugins since they are not real addons
 - Resolves: #1760363
