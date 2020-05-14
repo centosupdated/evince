@@ -5,7 +5,7 @@
 
 Name:           evince
 Version:        3.28.4
-Release:        5%{?dist}
+Release:        6%{?dist}
 Summary:        Document viewer
 
 License:        GPLv2+ and GPLv3+ and LGPLv2+ and MIT and Afmparse
@@ -24,6 +24,9 @@ Patch8:         evince-3.28.2-TIFFReadRGBAImageOriented.patch
 
 # https://bugzilla.redhat.com/show_bug.cgi?id=1719328
 Patch9:         evince-3.28.4-annotations-a11y-names.patch
+
+# https://bugzilla.redhat.com/show_bug.cgi?id=1450700
+Patch10:        evince-3.28.4-move-annotations.patch
 
 BuildRequires:  pkgconfig(adwaita-icon-theme)
 BuildRequires:  pkgconfig(gio-unix-2.0) >= %{glib2_version}
@@ -253,6 +256,10 @@ desktop-file-validate $RPM_BUILD_ROOT%{_datadir}/applications/evince.desktop
 %{_libdir}/mozilla/plugins/libevbrowserplugin.so
 
 %changelog
+* Mon Apr 27 2020 Marek Kasik <mkasik@redhat.com> - 3.28.4-6
+- Move annotation popup window to new position
+- Resolves: #1450700
+
 * Mon Apr 20 2020 Marek Kasik <mkasik@redhat.com> - 3.28.4-5
 - Set a11y names for annotation buttons
 - Backport their translations
