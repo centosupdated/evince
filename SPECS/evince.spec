@@ -5,7 +5,7 @@
 
 Name:           evince
 Version:        3.28.2
-Release:        9%{?dist}
+Release:        10%{?dist}
 Summary:        Document viewer
 
 License:        GPLv2+ and GPLv3+ and LGPLv2+ and MIT and Afmparse
@@ -28,6 +28,8 @@ Patch10:        evince-3.28.2-application-id.patch
 Patch11:        evince-3.28.2-print-scaling.patch
 # https://bugzilla.redhat.com/show_bug.cgi?id=1716295
 Patch12:        evince-3.28.2-TIFFReadRGBAImageOriented.patch
+# https://bugzilla.redhat.com/show_bug.cgi?id=1610436
+Patch13:        evince-3.28.2-tree-view-warnings.patch
 
 BuildRequires:  pkgconfig(adwaita-icon-theme)
 BuildRequires:  pkgconfig(gio-unix-2.0) >= %{glib2_version}
@@ -278,6 +280,10 @@ glib-compile-schemas %{_datadir}/glib-2.0/schemas >&/dev/null ||:
 %{_libdir}/mozilla/plugins/libevbrowserplugin.so
 
 %changelog
+* Wed Apr 15 2020 Marek Kasik <mkasik@redhat.com> - 3.28.2-10
+- Do not try to use icon_view widget when in tree view mode
+- Resolves: #1610436
+
 * Tue Aug 13 2019 Marek Kasik <mkasik@redhat.com> - 3.28.2-9
 - Handle failure from TIFFReadRGBAImageOriented
 - Resolves: #1717352
