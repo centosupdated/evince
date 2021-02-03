@@ -5,7 +5,7 @@
 
 Name:           evince
 Version:        3.28.4
-Release:        8%{?dist}
+Release:        9%{?dist}
 Summary:        Document viewer
 
 License:        GPLv2+ and GPLv3+ and LGPLv2+ and MIT and Afmparse
@@ -262,6 +262,10 @@ desktop-file-validate $RPM_BUILD_ROOT%{_datadir}/applications/evince.desktop
 %{_libdir}/mozilla/plugins/libevbrowserplugin.so
 
 %changelog
+* Mon Feb  1 2021 Marek Kasik <mkasik@redhat.com> - 3.28.4-9
+- Ship evince-devel
+- Resolves: #1919423
+
 * Mon Nov  9 2020 Marek Kasik <mkasik@redhat.com> - 3.28.4-8
 - Handle ResetForm action
 - Resolves: #1889793
