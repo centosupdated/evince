@@ -5,7 +5,7 @@
 
 Name:           evince
 Version:        3.28.4
-Release:        10%{?dist}
+Release:        11%{?dist}
 Summary:        Document viewer
 
 License:        GPLv2+ and GPLv3+ and LGPLv2+ and MIT and Afmparse
@@ -265,6 +265,10 @@ desktop-file-validate $RPM_BUILD_ROOT%{_datadir}/applications/evince.desktop
 %{_libdir}/mozilla/plugins/libevbrowserplugin.so
 
 %changelog
+* Wed Mar 17 2021 Marek Kasik <mkasik@redhat.com> - 3.28.4-11
+- Add remaining translations of string "Reset form"
+- Resolves: #1896006
+
 * Mon Feb 15 2021 Marek Kasik <mkasik@redhat.com> - 3.28.4-10
 - Add available translations of string "Reset form"
 - Resolves: #1896006
