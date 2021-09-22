@@ -5,7 +5,7 @@
 
 Name:           evince
 Version:        3.28.4
-Release:        12%{?dist}
+Release:        13%{?dist}
 Summary:        Document viewer
 
 License:        GPLv2+ and GPLv3+ and LGPLv2+ and MIT and Afmparse
@@ -39,6 +39,9 @@ Patch13:        evince-3.28.4-reset-form-translations.patch
 
 # https://bugzilla.redhat.com/show_bug.cgi?id=1917752
 Patch14:        evince-3.28.4-containing-folder.patch
+
+# https://bugzilla.redhat.com/show_bug.cgi?id=1927704
+Patch15:        evince-3.28.4-Show-password-dialog-again.patch
 
 BuildRequires:  pkgconfig(adwaita-icon-theme)
 BuildRequires:  pkgconfig(gio-unix-2.0) >= %{glib2_version}
@@ -268,6 +271,11 @@ desktop-file-validate $RPM_BUILD_ROOT%{_datadir}/applications/evince.desktop
 %{_libdir}/mozilla/plugins/libevbrowserplugin.so
 
 %changelog
+* Mon Sep 20 2021 Marek Kasik <mkasik@redhat.com> - 3.28.4-13
+- Show password dialog again
+- if password dialog was cancelled previously
+- Resolves: #1927704
+
 * Mon Mar 22 2021 Marek Kasik <mkasik@redhat.com> - 3.28.4-12
 - Bumping release
 - Required due to collision of development of 2 y-branches
