@@ -5,7 +5,7 @@
 
 Name:           evince
 Version:        3.28.4
-Release:        9%{?dist}
+Release:        12%{?dist}
 Summary:        Document viewer
 
 License:        GPLv2+ and GPLv3+ and LGPLv2+ and MIT and Afmparse
@@ -33,6 +33,12 @@ Patch11:        evince-3.28.4-application-id.patch
 
 # https://bugzilla.redhat.com/show_bug.cgi?id=1889793
 Patch12:        evince-3.28.4-reset-form-action.patch
+
+# https://bugzilla.redhat.com/show_bug.cgi?id=1896006
+Patch13:        evince-3.28.4-reset-form-translations.patch
+
+# https://bugzilla.redhat.com/show_bug.cgi?id=1917752
+Patch14:        evince-3.28.4-containing-folder.patch
 
 BuildRequires:  pkgconfig(adwaita-icon-theme)
 BuildRequires:  pkgconfig(gio-unix-2.0) >= %{glib2_version}
@@ -262,6 +268,19 @@ desktop-file-validate $RPM_BUILD_ROOT%{_datadir}/applications/evince.desktop
 %{_libdir}/mozilla/plugins/libevbrowserplugin.so
 
 %changelog
+* Mon Mar 22 2021 Marek Kasik <mkasik@redhat.com> - 3.28.4-12
+- Bumping release
+- Required due to collision of development of 2 y-branches
+- Resolves: #1917752
+
+* Mon Mar 22 2021 Marek Kasik <mkasik@redhat.com> - 3.28.4-11
+- Use tmp dir as containing folder for non-native files
+- Resolves: #1917752
+
+* Mon Feb 15 2021 Marek Kasik <mkasik@redhat.com> - 3.28.4-10
+- Add available translations of string "Reset form"
+- Resolves: #1896006
+
 * Mon Feb  1 2021 Marek Kasik <mkasik@redhat.com> - 3.28.4-9
 - Ship evince-devel
 - Resolves: #1919423
