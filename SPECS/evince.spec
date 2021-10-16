@@ -5,7 +5,7 @@
 
 Name:           evince
 Version:        3.28.4
-Release:        13%{?dist}
+Release:        16%{?dist}
 Summary:        Document viewer
 
 License:        GPLv2+ and GPLv3+ and LGPLv2+ and MIT and Afmparse
@@ -35,6 +35,7 @@ Patch11:        evince-3.28.4-application-id.patch
 Patch12:        evince-3.28.4-reset-form-action.patch
 
 # https://bugzilla.redhat.com/show_bug.cgi?id=1896006
+# https://bugzilla.redhat.com/show_bug.cgi?id=2006333
 Patch13:        evince-3.28.4-reset-form-translations.patch
 
 # https://bugzilla.redhat.com/show_bug.cgi?id=1917752
@@ -42,6 +43,9 @@ Patch14:        evince-3.28.4-containing-folder.patch
 
 # https://bugzilla.redhat.com/show_bug.cgi?id=1927704
 Patch15:        evince-3.28.4-Show-password-dialog-again.patch
+
+# https://bugzilla.redhat.com/show_bug.cgi?id=2008310
+Patch16:        evince-3.28.4-handle-clicks-in-forms.patch
 
 BuildRequires:  pkgconfig(adwaita-icon-theme)
 BuildRequires:  pkgconfig(gio-unix-2.0) >= %{glib2_version}
@@ -271,6 +275,14 @@ desktop-file-validate $RPM_BUILD_ROOT%{_datadir}/applications/evince.desktop
 %{_libdir}/mozilla/plugins/libevbrowserplugin.so
 
 %changelog
+* Mon Oct  4 2021 Marek Kasik <mkasik@redhat.com> - 3.28.4-16
+- Allow text entries to handle clicks
+- Resolves: #2008310
+
+* Fri Sep 24 2021 Marek Kasik <mkasik@redhat.com> - 3.28.4-15
+- Update translations of string "Reset form"
+- Resolves: #2006333
+
 * Mon Sep 20 2021 Marek Kasik <mkasik@redhat.com> - 3.28.4-13
 - Show password dialog again
 - if password dialog was cancelled previously
