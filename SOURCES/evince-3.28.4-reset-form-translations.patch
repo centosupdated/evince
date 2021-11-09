@@ -1,3 +1,16 @@
+--- evince-3.28.4/po/bg.po
++++ evince-3.28.4/po/bg.po
+@@ -666,6 +666,10 @@ msgstr "Отиване при файла
+ msgid "Launch %s"
+ msgstr "Стартиране на %s"
+ 
++#: libview/ev-view.c:2174
++msgid "Reset form"
++msgstr "Изчистване на формуляра"
++
+ #: ../libview/ev-view-presentation.c:752
+ msgid "Jump to page:"
+ msgstr "Отиване на страница:"
 --- evince-3.28.4/po/ca.po
 +++ evince-3.28.4/po/ca.po
 @@ -667,6 +667,10 @@ msgstr "Vés al fitxer «%s»"
@@ -63,6 +76,19 @@
  #: ../libview/ev-view-presentation.c:752
  msgid "Jump to page:"
  msgstr "Jump to page:"
+--- evince-3.28.4/po/el.po
++++ evince-3.28.4/po/el.po
+@@ -683,6 +683,10 @@ msgstr "Μετάβαση στο αρχε
+ msgid "Launch %s"
+ msgstr "Εκκίνηση %s"
+ 
++#: libview/ev-view.c:2174
++msgid "Reset form"
++msgstr "Επαναφορά φόρμας"
++
+ #: ../libview/ev-view-presentation.c:752
+ msgid "Jump to page:"
+ msgstr "Μετάβαση στη σελίδα:"
 --- evince-3.28.4/po/es.po
 +++ evince-3.28.4/po/es.po
 @@ -677,6 +677,10 @@ msgstr "Ir al archivo «%s»"
@@ -180,6 +206,19 @@
  #: ../libview/ev-view-presentation.c:752
  msgid "Jump to page:"
  msgstr "Ugrás oldalra:"
+--- evince-3.28.4/po/hr.po
++++ evince-3.28.4/po/hr.po
+@@ -664,6 +664,10 @@ msgstr "Idi na datoteku \"%s\""
+ msgid "Launch %s"
+ msgstr "Pokreni %s"
+ 
++#: libview/ev-view.c:2174
++msgid "Reset form"
++msgstr "Poništi obrazac"
++
+ #: ../libview/ev-view-presentation.c:752
+ msgid "Jump to page:"
+ msgstr "Idi na stranicu:"
 --- evince-3.28.4/po/id.po
 +++ evince-3.28.4/po/id.po
 @@ -669,6 +669,10 @@ msgstr "Pergi ke berkas “%s”"
@@ -271,6 +310,45 @@
  #: ../libview/ev-view-presentation.c:752
  msgid "Jump to page:"
  msgstr "Gå til side:"
+--- evince-3.28.4/po/ne.po
++++ evince-3.28.4/po/ne.po
+@@ -635,6 +635,10 @@ msgstr "“%s” फाइलमा ज�
+ msgid "Launch %s"
+ msgstr "%s सुरु गर्नुहोस्"
+ 
++#: libview/ev-view.c:2172
++msgid "Reset form"
++msgstr "फारम पुनः मिलान"
++
+ #: ../libview/ev-view-presentation.c:752
+ msgid "Jump to page:"
+ msgstr "पृष्ठमा जानुहोस्:"
+--- evince-3.28.4/po/nl.po
++++ evince-3.28.4/po/nl.po
+@@ -700,6 +700,10 @@ msgstr "Ga naar bestand ‘%s’"
+ msgid "Launch %s"
+ msgstr "%s opstarten"
+ 
++#: libview/ev-view.c:2174
++msgid "Reset form"
++msgstr "Formulier opnieuw instellen"
++
+ #: ../libview/ev-view-presentation.c:752
+ msgid "Jump to page:"
+ msgstr "Ga naar pagina:"
+--- evince-3.28.4/po/oc.po
++++ evince-3.28.4/po/oc.po
+@@ -695,6 +695,10 @@ msgstr "Anar a la pagina « %s »"
+ msgid "Launch %s"
+ msgstr "Aviar %s"
+ 
++#: libview/ev-view.c:2174
++msgid "Reset form"
++msgstr "Reïnicializar lo formulari"
++
+ #: ../libview/ev-view-presentation.c:735
+ msgid "Jump to page:"
+ msgstr "Anar a la pagina :"
 --- evince-3.28.4/po/pa.po
 +++ evince-3.28.4/po/pa.po
 @@ -674,6 +674,10 @@ msgstr "ਫਾਇਲ “%s” ਉੱਤ�
@@ -336,6 +414,19 @@
  #: ../libview/ev-view-presentation.c:752
  msgid "Jump to page:"
  msgstr "Sari la pagina:"
+--- evince-3.28.4/po/ru.po
++++ evince-3.28.4/po/ru.po
+@@ -670,6 +670,10 @@ msgstr "Перейти к файлу «%
+ msgid "Launch %s"
+ msgstr "Запустить %s"
+ 
++#: libview/ev-view.c:2173
++msgid "Reset form"
++msgstr "Очистить форму"
++
+ #: ../libview/ev-view-presentation.c:752
+ msgid "Jump to page:"
+ msgstr "Перейти к странице:"
 --- evince-3.28.4/po/sk.po
 +++ evince-3.28.4/po/sk.po
 @@ -753,6 +753,10 @@ msgstr "Prejde na súbor „%s“"
@@ -414,6 +505,19 @@
  #: ../libview/ev-view-presentation.c:752
  msgid "Jump to page:"
  msgstr "Перейти до сторінки:"
+--- evince-3.28.4/po/vi.po
++++ evince-3.28.4/po/vi.po
+@@ -663,6 +663,10 @@ msgstr "Tới tập tin “%s”"
+ msgid "Launch %s"
+ msgstr "Khởi chạy %s"
+ 
++#: libview/ev-view.c:2172
++msgid "Reset form"
++msgstr "Đặt lại form"
++
+ #: ../libview/ev-view-presentation.c:752
+ msgid "Jump to page:"
+ msgstr "Nhảy đến trang:"
 --- evince-3.28.4/po/zh_CN.po
 +++ evince-3.28.4/po/zh_CN.po
 @@ -665,6 +665,10 @@ msgstr "转到文件“%s”"
@@ -427,3 +531,16 @@
  #: ../libview/ev-view-presentation.c:752
  msgid "Jump to page:"
  msgstr "跳到页面："
+--- evince-3.28.4/po/zh_TW.po
++++ evince-3.28.4/po/zh_TW.po
+@@ -655,6 +655,10 @@ msgstr "前往「%s」檔案"
+ msgid "Launch %s"
+ msgstr "執行 %s"
+ 
++#: libview/ev-view.c:2172
++msgid "Reset form"
++msgstr "重設表單"
++
+ #: ../libview/ev-view-presentation.c:752
+ msgid "Jump to page:"
+ msgstr "前往頁面："
