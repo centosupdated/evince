@@ -4,7 +4,7 @@
 
 Name:           evince
 Version:        40.4
-Release:        1%{?dist}
+Release:        3%{?dist}
 Summary:        Document viewer
 
 License:        GPLv2+ and GPLv3+ and LGPLv2+ and MIT and Afmparse
@@ -13,6 +13,9 @@ Source0:        https://download.gnome.org/sources/%{name}/40/%{name}-%{version}
 
 # https://bugzilla.redhat.com/show_bug.cgi?id=1975150
 Patch1:         evince-40.1-covscan.patch
+
+# https://bugzilla.redhat.com/show_bug.cgi?id=2006768
+Patch2:         evince-40.4-quit-shortcut.patch
 
 BuildRequires:  gcc-c++
 BuildRequires:  gcc
@@ -166,6 +169,11 @@ It provides the printing preview for the GTK printing dialog.
 %find_lang evince --with-gnome
 
 mkdir -p $RPM_BUILD_ROOT%{_datadir}/applications
+rm -f $RPM_BUILD_ROOT%{_datadir}/metainfo/evince-pdfdocument.metainfo.xml
+rm -f $RPM_BUILD_ROOT%{_datadir}/metainfo/evince-psdocument.metainfo.xml
+rm -f $RPM_BUILD_ROOT%{_datadir}/metainfo/evince-tiffdocument.metainfo.xml
+rm -f $RPM_BUILD_ROOT%{_datadir}/metainfo/evince-comicsdocument.metainfo.xml
+rm -f $RPM_BUILD_ROOT%{_datadir}/metainfo/evince-xpsdocument.metainfo.xml
 
 %check
 appstream-util validate-relax --nonet $RPM_BUILD_ROOT%{_datadir}/metainfo/org.gnome.Evince.appdata.xml
@@ -201,25 +209,20 @@ desktop-file-validate $RPM_BUILD_ROOT%{_datadir}/applications/org.gnome.Evince-p
 %dir %{_libdir}/evince/4/backends
 %{_libdir}/evince/4/backends/libpdfdocument.so
 %{_libdir}/evince/4/backends/pdfdocument.evince-backend
-%{_datadir}/metainfo/evince-pdfdocument.metainfo.xml
 
 %{_libdir}/evince/4/backends/libpsdocument.so
 %{_libdir}/evince/4/backends/psdocument.evince-backend
-%{_datadir}/metainfo/evince-psdocument.metainfo.xml
 
 %{_libdir}/evince/4/backends/libtiffdocument.so
 %{_libdir}/evince/4/backends/tiffdocument.evince-backend
-%{_datadir}/metainfo/evince-tiffdocument.metainfo.xml
 
 %if 0%{?fedora} || 0%{?rhel} > 7
 %{_libdir}/evince/4/backends/libcomicsdocument.so
 %{_libdir}/evince/4/backends/comicsdocument.evince-backend
-%{_datadir}/metainfo/evince-comicsdocument.metainfo.xml
 %endif
 
 %{_libdir}/evince/4/backends/libxpsdocument.so
 %{_libdir}/evince/4/backends/xpsdocument.evince-backend
-%{_datadir}/metainfo/evince-xpsdocument.metainfo.xml
 
 %{_libdir}/girepository-1.0/EvinceDocument-3.0.typelib
 %{_libdir}/girepository-1.0/EvinceView-3.0.typelib
@@ -266,6 +269,15 @@ desktop-file-validate $RPM_BUILD_ROOT%{_datadir}/applications/org.gnome.Evince-p
 %{_mandir}/man1/evince-previewer.1*
 
 %changelog
+* Tue Nov 02 2021 Marek Kasik <mkasik@redhat.com> - 40.4-3
+- Remove Ctrl+q shortcut from shortcuts page
+- because it does nothing.
+- Resolves: #2006768
+
+* Wed Sep 15 2021 Marek Kasik <mkasik@redhat.com> - 40.4-2
+- Remove metainfo for plugins since they are not real addons
+- Resolves: #2001781
+
 * Mon Aug 16 2021 Marek Kasik <mkasik@redhat.com> - 40.4-1
 - Update to 40.4
 - Resolves: #1991425
