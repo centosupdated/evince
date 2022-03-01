@@ -4,7 +4,7 @@
 
 Name:           evince
 Version:        40.4
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        Document viewer
 
 License:        GPLv2+ and GPLv3+ and LGPLv2+ and MIT and Afmparse
@@ -16,6 +16,9 @@ Patch1:         evince-40.1-covscan.patch
 
 # https://bugzilla.redhat.com/show_bug.cgi?id=2006768
 Patch2:         evince-40.4-quit-shortcut.patch
+
+# https://bugzilla.redhat.com/show_bug.cgi?id=2041333
+Patch3:         evince-40.4-annotation-actions.patch
 
 BuildRequires:  gcc-c++
 BuildRequires:  gcc
@@ -269,6 +272,10 @@ desktop-file-validate $RPM_BUILD_ROOT%{_datadir}/applications/org.gnome.Evince-p
 %{_mandir}/man1/evince-previewer.1*
 
 %changelog
+* Wed Jan 19 2022 Marek Kasik <mkasik@redhat.com> - 40.4-4
+- Allow annotation actions for PDFs only
+- Resolves: #2041333
+
 * Tue Nov 02 2021 Marek Kasik <mkasik@redhat.com> - 40.4-3
 - Remove Ctrl+q shortcut from shortcuts page
 - because it does nothing.
