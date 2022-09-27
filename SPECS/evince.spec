@@ -3,8 +3,8 @@
 %global __requires_exclude ^(%%(find %{buildroot}%{_libdir}/evince/ -name '*.so' | xargs -n1 basename | sort -u | paste -s -d '|' -))
 
 Name:           evince
-Version:        40.4
-Release:        4%{?dist}
+Version:        40.5
+Release:        2%{?dist}
 Summary:        Document viewer
 
 License:        GPLv2+ and GPLv3+ and LGPLv2+ and MIT and Afmparse
@@ -16,9 +16,6 @@ Patch1:         evince-40.1-covscan.patch
 
 # https://bugzilla.redhat.com/show_bug.cgi?id=2006768
 Patch2:         evince-40.4-quit-shortcut.patch
-
-# https://bugzilla.redhat.com/show_bug.cgi?id=2041333
-Patch3:         evince-40.4-annotation-actions.patch
 
 BuildRequires:  gcc-c++
 BuildRequires:  gcc
@@ -116,7 +113,7 @@ This package contains a backend to let evince display djvu files.
 %if ! 0%{?flatpak}
 %package nautilus
 Summary: Evince extension for nautilus
-Requires: %{name}%{?_isa} = %{version}-%{release}
+Requires: %{name}-libs%{?_isa} = %{version}-%{release}
 Requires: nautilus%{?_isa}
 
 %description nautilus
@@ -272,6 +269,15 @@ desktop-file-validate $RPM_BUILD_ROOT%{_datadir}/applications/org.gnome.Evince-p
 %{_mandir}/man1/evince-previewer.1*
 
 %changelog
+* Tue May 24 2022 Marek Kasik <mkasik@redhat.com> - 40.5-2
+- Fix requirements of evince-nautilus
+- Required by CI
+- Related: #2066166
+
+* Mon May 23 2022 Marek Kasik <mkasik@redhat.com> - 40.5-1
+- Rebase to 40.5
+- Resolves: #2066166
+
 * Wed Jan 19 2022 Marek Kasik <mkasik@redhat.com> - 40.4-4
 - Allow annotation actions for PDFs only
 - Resolves: #2041333
